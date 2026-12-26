@@ -22,3 +22,16 @@
 @keyframes horse-surge{0%{transform:scale(1)}45%{transform:scale(1.22) translateY(-8px)}100%{transform:scale(1)}}
 @media(max-width:760px){.horse-runner{width:70px;height:48px}.horse-sprite{width:70px;height:48px}.horse-country-flag{font-size:11px!important}}
 @media(prefers-reduced-motion:reduce){.horse-sprite,.horse-legs,.horse-tail{animation:none!important}}
+
+/* Real-time 3D race scene */
+.race-board-3d{height:560px;min-height:560px;display:block;position:relative;background:#143d20}
+.race-board-3d canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
+.race-labels,.race-percent{position:absolute;top:8px;bottom:8px;display:flex;flex-direction:column;justify-content:space-around;z-index:3;pointer-events:none}
+.race-labels{left:7px;width:62px}
+.race-labels div{height:8.33%;display:flex;align-items:center;gap:3px;background:#092d18c9;border-radius:4px;padding:0 4px;font-size:10px}
+.race-labels span{font-size:15px}.race-labels b{font:700 9px Rajdhani}
+.race-percent{right:4px;width:39px;align-items:flex-end}
+.race-percent b{height:8.33%;display:flex;align-items:center;font:700 10px Rajdhani;text-shadow:0 1px 3px #000}
+.race-start-label,.race-finish-label{position:absolute;z-index:4;top:5px;font:700 9px Rajdhani;letter-spacing:1px;color:#fff;text-shadow:0 1px 4px #000;pointer-events:none}
+.race-start-label{left:75px}.race-finish-label{right:44px}
+@media(max-width:760px){.race-board-3d{height:480px;min-height:480px}.race-labels{width:47px}.race-labels div{font-size:8px;padding:0 2px}.race-labels span{font-size:12px}.race-labels b{font-size:7px}.race-percent{width:32px}.race-percent b{font-size:8px}}
