@@ -14,7 +14,7 @@ export default function App(){
  function reset(){setProgress(countries.map(()=>0));setWinner(null);setRunning(false);setBurst(null);setRaceStarted(false);setFeed(['تم تصفير السباق']);}
  function sendGift(g=selected){if(!running||winner){setFeed(x=>['ابدأ السباق الأول لإرسال الهدايا',...x].slice(0,6));return;}const i=countries.findIndex(c=>c.id===g.country);if(i<0)return;
   setProgress(old=>{const n=[...old];n[i]=Math.min(100,n[i]+g.power);if(n[i]>=100){setWinner(countries[i].id);setRunning(false);setFeed(x=>[`🏆 ${countries[i].flag} ${countries[i].name} فاز بالسباق!`,...x].slice(0,6));}return n;});
-  setBurst({countryId:g.country,emoji:g.emoji,id:Date.now()});window.setTimeout(()=>setBurst(current=>current?.id===Date.now()?null:current),850);
+  const burstId=Date.now();setBurst({countryId:g.country,emoji:g.emoji,id:burstId});window.setTimeout(()=>setBurst(current=>current?.id===burstId?null:current),850);
   setFeed(x=>[`🎁 ${g.emoji} ${g.name} → ${countries[i].flag} +${g.power}%`,...x].slice(0,6));playCue(g.power);
  }
  function start(){if(winner){setProgress(countries.map(()=>0));setWinner(null);setRound(x=>x+1);}setRunning(true);setRaceStarted(true);setFeed(x=>[`🏁 الجولة ${round} بدأت — انطلقوا!`,...x].slice(0,6));}
