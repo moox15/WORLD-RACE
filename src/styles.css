@@ -35,3 +35,6 @@
 .race-start-label,.race-finish-label{position:absolute;z-index:4;top:5px;font:700 9px Rajdhani;letter-spacing:1px;color:#fff;text-shadow:0 1px 4px #000;pointer-events:none}
 .race-start-label{left:75px}.race-finish-label{right:44px}
 @media(max-width:760px){.race-board-3d{height:480px;min-height:480px}.race-labels{width:47px}.race-labels div{font-size:8px;padding:0 2px}.race-labels span{font-size:12px}.race-labels b{font-size:7px}.race-percent{width:32px}.race-percent b{font-size:8px}}
+
+/* Country flag follows its own 3D horse */
+.horse-3d-flag{display:inline-flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif;font-size:25px;line-height:1;padding:2px 4px;border-radius:7px;background:#07180dcc;border:1px solid #ffffff80;box-shadow:0 2px 8px #0009;white-space:nowrap;filter:drop-shadow(0 1px 2px #000)}
