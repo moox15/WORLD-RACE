@@ -1,6 +1,6 @@
 {
   "name": "world-race",
-  "version": "5.0.0",
+  "version": "5.1.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -10,11 +10,16 @@
   },
   "dependencies": {
     "@vitejs/plugin-react": "latest",
+    "@react-three/drei": "^9.122.0",
+    "@react-three/fiber": "^8.17.10",
+    "three": "^0.170.0",
     "vite": "latest",
     "typescript": "latest",
     "react": "latest",
     "react-dom": "latest",
     "lucide-react": "^0.468.0"
   },
-  "devDependencies": {}
+  "devDependencies": {
+    "@types/three": "^0.170.0"
+  }
 }
