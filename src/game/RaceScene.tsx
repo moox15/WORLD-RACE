@@ -1,6 +1,6 @@
 import {useRef} from 'react';
 import {Canvas,useFrame} from '@react-three/fiber';
-import {ContactShadows,Environment,Float,Text} from '@react-three/drei';
+import {ContactShadows,Environment,Html} from '@react-three/drei';
 import * as THREE from 'three';
 import type {Country} from '../data/countries';
 
@@ -30,6 +30,7 @@ function Horse({country,x,z,running,boosted}:{country:Country;x:number;z:number;
   <mesh castShadow position={[0,.49,0]} scale={[.35,.07,.3]}><sphereGeometry args={[1,16,10]}/><meshStandardMaterial color="#f2d28b" roughness={.5}/></mesh>
   <Leg x={-.48} z={-.13} phase={0}/><Leg x={-.48} z={.13} phase={Math.PI}/>
   <Leg x={.32} z={-.13} phase={Math.PI*.7}/><Leg x={.32} z={.13} phase={Math.PI*1.7}/>
+  <Html position={[1.02,1.08,.18]} center distanceFactor={10} style={{pointerEvents:'none'}}><span className="horse-3d-flag" aria-label={country.name}>{country.flag}</span></Html>
   {boosted&&<pointLight position={[0,1.3,0]} color="#ffe36b" intensity={2.5} distance={2.5}/>}
  </group>;
 }
