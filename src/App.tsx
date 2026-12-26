@@ -3,9 +3,13 @@ import {Play,Pause,RotateCcw,Trophy,Gift,Zap,Maximize2,Flag,Flame} from 'lucide-
 import {countries as defaultCountries} from './data/countries';
 import RaceScene from './game/RaceScene';
 const defaultGifts=[{name:'Rose',emoji:'🌹',country:'eg',power:3},{name:'Heart',emoji:'💖',country:'sa',power:5},{name:'Doughnut',emoji:'🍩',country:'ma',power:7},{name:'Rocket',emoji:'🚀',country:'br',power:12},{name:'Crown',emoji:'👑',country:'fr',power:20},{name:'Lion',emoji:'🦁',country:'us',power:30},{name:'Gift',emoji:'🎁',country:'dz',power:5},{name:'Star',emoji:'⭐',country:'ar',power:5},{name:'Sunglasses',emoji:'😎',country:'de',power:7},{name:'Cap',emoji:'🧢',country:'jp',power:7},{name:'GG',emoji:'🎉',country:'it',power:10},{name:'Fireworks',emoji:'🎆',country:'tr',power:15}];
-type Burst={countryId:string;emoji:string;id:number};\ntype Country={id:string;name:string;flag:string;code:string;color:string};\ntype GiftItem={id?:string;name:string;emoji:string;country:string;power:number};
+type Burst={countryId:string;emoji:string;id:number};
+type Country={id:string;name:string;flag:string;code:string;color:string};
+type GiftItem={id?:string;name:string;emoji:string;country:string;power:number};
 export default function App(){
- const [countries,setCountries]=useState<Country[]>(defaultCountries);\n const [gifts,setGifts]=useState<GiftItem[]>(defaultGifts);\n const [progress,setProgress]=useState<number[]>(defaultCountries.map(()=>0));
+ const [countries,setCountries]=useState<Country[]>(defaultCountries);
+ const [gifts,setGifts]=useState<GiftItem[]>(defaultGifts);
+ const [progress,setProgress]=useState<number[]>(defaultCountries.map(()=>0));
  const [running,setRunning]=useState(false),[winner,setWinner]=useState<string|null>(null),[round,setRound]=useState(1),[selected,setSelected]=useState<GiftItem>(defaultGifts[0]);
  const [feed,setFeed]=useState<string[]>(['الجمهور هو اللي بيحرك الخيول بالهدايا!']);
  const [burst,setBurst]=useState<Burst|null>(null),[sound,setSound]=useState(false),[raceStarted,setRaceStarted]=useState(false);
