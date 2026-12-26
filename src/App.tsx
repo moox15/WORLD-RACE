@@ -1,0 +1,24 @@
+import {useMemo,useState} from 'react';
+import {Play,Pause,RotateCcw,Trophy,Gift,Zap,Maximize2} from 'lucide-react';
+import {countries} from './data/countries';
+import RaceScene from './game/RaceScene';
+const gifts=[{name:'Rose',emoji:'🌹',country:'eg',power:3},{name:'Heart',emoji:'💖',country:'sa',power:5},{name:'Doughnut',emoji:'🍩',country:'ma',power:7},{name:'Rocket',emoji:'🚀',country:'br',power:12},{name:'Crown',emoji:'👑',country:'fr',power:20},{name:'Lion',emoji:'🦁',country:'us',power:30},{name:'Gift',emoji:'🎁',country:'dz',power:5},{name:'Star',emoji:'⭐',country:'ar',power:5},{name:'Sunglasses',emoji:'😎',country:'de',power:7},{name:'Cap',emoji:'🧢',country:'jp',power:7},{name:'GG',emoji:'🎉',country:'it',power:10},{name:'Fireworks',emoji:'🎆',country:'tr',power:15}];
+export default function App(){
+ const [progress,setProgress]=useState<number[]>(countries.map(()=>0));
+ const [running,setRunning]=useState(false),[winner,setWinner]=useState<string|null>(null),[round,setRound]=useState(1),[selected,setSelected]=useState(gifts[0]),[feed,setFeed]=useState<string[]>(['الجمهور هو اللي بيحرك الخيول بالهدايا!']);
+ const ranking=useMemo(()=>countries.map((c,i)=>({...c,progress:progress[i]})).sort((a,b)=>b.progress-a.progress),[progress]);
+ function reset(){setProgress(countries.map(()=>0));setWinner(null);setRunning(false);setFeed(['تم تصفير السباق']);}
+ function sendGift(g=selected){if(!running||winner){setFeed(x=>['ابدأ السباق الأول لإرسال الهدايا',...x].slice(0,5));return;}const i=countries.findIndex(c=>c.id===g.country);setProgress(old=>{const n=[...old];n[i]=Math.min(100,n[i]+g.power);if(n[i]>=100){setWinner(countries[i].id);setRunning(false);setFeed(x=>[`🏆 ${countries[i].flag} ${countries[i].name} فاز!`,...x].slice(0,5));}return n;});setFeed(x=>[`🎁 ${g.emoji} ${g.name} → ${countries[i].flag} +${g.power}%`,...x].slice(0,5));}
+ function start(){if(winner)reset();setWinner(null);setRunning(true);setFeed(x=>[`🏁 الجولة ${round} بدأت`,...x].slice(0,5));}
+ return <main className="app-shell">
+  <header className="topbar"><div className="brand"><span>🌍</span><div><b>WORLD RACE</b><small>HORSE RACING LIVE</small></div></div><div className="round">ROUND <b>{String(round).padStart(2,'0')}</b></div><button className="fullscreen" onClick={()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}><Maximize2 size={17}/> FULL SCREEN</button></header>
+  <section className="podium">{ranking.slice(0,3).map((c,i)=><div className={'podium-card p'+i} key={c.id}><span>{['🥇','🥈','🥉'][i]}</span><b>{c.flag} {c.name}</b><strong>{Math.round(c.progress)}%</strong></div>)}<div className="live">{running?'● RACE LIVE':'READY TO RACE'}</div></section>
+  <section className="stage"><div className="stage-head"><div><small>12 COUNTRIES • 12 HORSES</small><h1>THE GREAT HORSE RACE</h1></div><b>🎁 الهدايا بتحرك الخيول</b></div><RaceScene countries={countries} progress={progress} running={running}/>
+   {winner&&<div className="winner"><Trophy/> الفائز: {countries.find(c=>c.id===winner)?.flag} {countries.find(c=>c.id===winner)?.name}<button onClick={()=>{reset();setRound(x=>x+1)}}>الجولة التالية</button></div>}
+  </section>
+  <nav className="controls"><button className="start" onClick={start} disabled={running}><Play size={16}/> START</button><button onClick={()=>setRunning(false)} disabled={!running}><Pause size={16}/> PAUSE</button><button onClick={reset}><RotateCcw size={16}/> RESET</button><span>كل هدية تزود تقدم الدولة المرتبطة بها</span></nav>
+  <section className="bottom"><div className="gift-panel"><div className="heading"><div><small>GIFT TEST PANEL</small><h2>اختار هدية للتجربة</h2></div><Gift/></div><div className="gifts">{gifts.map(g=><button className={selected.name===g.name?'chosen':''} key={g.name} onClick={()=>setSelected(g)}><span>{g.emoji}</span><b>{g.name}</b><small>{countries.find(c=>c.id===g.country)?.flag} +{g.power}%</small></button>)}</div><button className="send" onClick={()=>sendGift()} disabled={!running}><Zap size={16}/> SEND TEST GIFT</button><div className="feed"><b>LIVE GIFT FEED</b>{feed.map((x,i)=><p key={i}>{x}</p>)}</div></div>
+  <div className="leader"><div className="heading"><div><small>LIVE STANDINGS</small><h2>ترتيب الدول</h2></div><Trophy/></div>{ranking.map((c,i)=><div className="leader-row" key={c.id}><span>{String(i+1).padStart(2,'0')}</span><b>{c.flag} {c.name}</b><div><i style={{width:c.progress+'%',background:c.color}}/></div><strong>{Math.round(c.progress)}%</strong></div>)}</div></section>
+  <footer>WORLD RACE • الجمهور هو اللي بيحدد الفائز • 12 HORSES</footer>
+ </main>
+}
